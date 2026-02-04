@@ -1,6 +1,8 @@
 import 'package:go_router/go_router.dart';
 import 'package:temanmu/app.dart';
+import 'package:temanmu/features/authentication/presentation/pages/get_started_page.dart';
 import 'package:temanmu/features/authentication/presentation/pages/login_page.dart';
+import 'package:temanmu/features/authentication/presentation/pages/register_page.dart';
 import 'package:temanmu/features/counseling/presentation/pages/book_consultation_page.dart';
 import 'package:temanmu/features/counseling/presentation/pages/create_schedule_page.dart';
 import 'package:temanmu/features/counseling/presentation/pages/chat_page.dart'
@@ -17,7 +19,9 @@ import 'package:temanmu/features/relationship/presentation/pages/relationship_pa
 
 GoRouter router = GoRouter(
   routes: [
-    GoRoute(path: '/', builder: (context, state) => const LoginPage()),
+    GoRoute(path: '/', builder: (context, state) => const GetStartedPage()),
+    GoRoute(path: '/login', builder: (context, state) => const LoginPage()),
+    GoRoute(path: '/register', builder: (context, state) => const RegisterPage()),
     GoRoute(path: '/main', builder: (context, state) => const MainScaffold()),
     GoRoute(
       path: '/book-consultation',

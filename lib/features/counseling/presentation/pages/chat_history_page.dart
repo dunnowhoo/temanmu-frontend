@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:temanmu/core/constants/_constants.dart';
+import 'package:temanmu/core/environments/_environments.dart';
 import 'package:temanmu/services/shared_preference_service.dart';
 import 'package:temanmu/core/client/_client.dart';
 import 'package:intl/intl.dart';
@@ -55,7 +56,7 @@ class _ChatHistoryPageState extends State<ChatHistoryPage> {
 
   Future<void> _fetchChatHistory() async {
     final url =
-        'http://10.0.2.2:8080/chat-messages/session/${widget.sessionId}';
+        '${EndPoints.baseUrl}/chat-messages/session/${widget.sessionId}';
 
     try {
       final response = await getIt(

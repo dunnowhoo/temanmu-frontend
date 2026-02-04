@@ -18,6 +18,18 @@ Future<Either<Failure, T>> apiCall<T>(Future<T> t) async {
 }
 
 String parseDioError(DioException e) {
+  // Try to get error message from backend response
+  if (e.response != null && e.response?.data != null) {
+    try {
+      final data = e.response!.data;
+      if (data is Map<String, dynamic> && data['message'] != null) {
+        return data['message'] as String;
+      }
+    } catch (_) {
+      // If parsing fails, continue to generic messages
+    }
+  }
+
   switch (e.type) {
     case DioExceptionType.cancel:
       return 'Request to API server was cancelled';
