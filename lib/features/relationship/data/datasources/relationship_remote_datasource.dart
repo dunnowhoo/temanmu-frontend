@@ -138,7 +138,21 @@ class RelationshipRemoteDataSourceImpl
         }
       }
       
-      return Left(Failure(message: 'Network error: ${e.toString()}'));
+      // Extract the human-readable message from the backend response body
+      String errorMessage = 'Terjadi kesalahan jaringan';
+      if (e is DioException && e.response?.data != null) {
+        try {
+          final errorData = e.response!.data is String
+              ? json.decode(e.response!.data as String)
+              : e.response!.data;
+          if (errorData is Map && errorData['message'] != null) {
+            errorMessage = errorData['message'] as String;
+          }
+        } catch (_) {
+          errorMessage = e.message ?? 'Terjadi kesalahan jaringan';
+        }
+      }
+      return Left(Failure(message: errorMessage));
     }
   }
 

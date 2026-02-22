@@ -424,6 +424,16 @@ class _RegisterPageState extends State<RegisterPage> {
                         
                         const SizedBox(height: 12),
                         
+                        // Peer Counselor Role Option
+                        _buildRoleOption(
+                          title: 'Peer Counselor',
+                          subtitle: 'Saya ingin menjadi konselor sebaya',
+                          icon: Icons.psychology_outlined,
+                          value: 'PEER',
+                        ),
+                        
+                        const SizedBox(height: 12),
+                        
                         // Caregiver Role Option
                         _buildRoleOption(
                           title: 'Caregiver',

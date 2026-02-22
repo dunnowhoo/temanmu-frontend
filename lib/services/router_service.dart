@@ -16,6 +16,13 @@ import 'package:temanmu/features/journal/presentation/pages/journal_page.dart';
 import 'package:temanmu/features/todo/presentation/pages/create_todo_page.dart';
 import 'package:temanmu/features/todo/presentation/pages/todo_page.dart';
 import 'package:temanmu/features/relationship/presentation/pages/relationship_page.dart';
+import 'package:temanmu/features/relationship/presentation/pages/permintaan_page.dart';
+import 'package:temanmu/features/profile/presentation/pages/profile_information_page.dart';
+import 'package:temanmu/features/profile/presentation/pages/profile_relasi_page.dart';
+import 'package:temanmu/features/profile/presentation/cubit/profile_cubit.dart';
+import 'package:temanmu/features/relationship/presentation/cubit/relationship_cubit.dart';
+import 'package:temanmu/services/depedencies/di.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 GoRouter router = GoRouter(
   routes: [
@@ -49,6 +56,24 @@ GoRouter router = GoRouter(
     GoRoute(
       path: '/relationship',
       builder: (context, state) => const RelationshipPage(),
+    ),
+    GoRoute(
+      path: '/relationship/permintaan',
+      builder: (context, state) => const PermintaanPage(),
+    ),
+    GoRoute(
+      path: '/profile/information',
+      builder: (context, state) => BlocProvider(
+        create: (context) => get<ProfileCubit>(),
+        child: const ProfileInformationPage(),
+      ),
+    ),
+    GoRoute(
+      path: '/profile/relasi',
+      builder: (context, state) => BlocProvider(
+        create: (context) => get<RelationshipCubit>(),
+        child: const ProfileRelasiPage(),
+      ),
     ),
     GoRoute(
       path: '/chat',

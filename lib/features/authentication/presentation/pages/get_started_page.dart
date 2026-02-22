@@ -48,30 +48,18 @@ class GetStartedPage extends StatelessWidget {
   Widget _buildBackgroundDecorations(Size screenSize) {
     return Stack(
       children: [
-        // Top left wave decoration
-        Positioned(
-          top: 0,
-          left: 0,
-          child: CustomPaint(
-            size: Size(screenSize.width * 0.8, screenSize.height * 0.5),
-            painter: TopLeftWavePainter(),
-          ),
+        // Vector 3 (node 2358-2828): sky/400 wavy left-fill shape
+        Positioned.fill(
+          child: CustomPaint(painter: _GsWavePainter()),
         ),
-        
-        // Bottom left wave decoration
-        Positioned(
-          bottom: 0,
-          left: -65,
-          child: CustomPaint(
-            size: Size(screenSize.width * 1.2, screenSize.height * 0.5),
-            painter: BottomLeftWavePainter(),
-          ),
+        // Vector (node 2358-2829): sky/400 lower-left diagonal blob
+        Positioned.fill(
+          child: CustomPaint(painter: _GsBlobPainter()),
         ),
-        
-        // Top right ellipse decoration
+        // Ellipse 5 (node 2358-2830): soft sky/400 glow at top-right
         Positioned(
-          top: -80,
-          right: -60,
+          top: -50,
+          right: -50,
           child: Container(
             width: 280,
             height: 275,
@@ -79,10 +67,10 @@ class GetStartedPage extends StatelessWidget {
               shape: BoxShape.circle,
               gradient: RadialGradient(
                 center: Alignment.center,
-                radius: 0.8,
+                radius: 0.75,
                 colors: [
-                  const Color(0xFF00BCFF).withOpacity(0.2),
-                  const Color(0xFF00BCFF).withOpacity(0.05),
+                  const Color(0xFF00BCFF).withOpacity(0.28),
+                  const Color(0xFF00BCFF).withOpacity(0.10),
                   Colors.transparent,
                 ],
                 stops: const [0.0, 0.5, 1.0],
@@ -295,35 +283,51 @@ class _SignUpButton extends StatelessWidget {
   }
 }
 
-// Custom painter for top left wave
-class TopLeftWavePainter extends CustomPainter {
+// Matches Figma Vector 3 (node 2358-2828): x=0, y=0, w=304, h=820
+// sky/400 wavy left-fill shape with 2 S-curve indentations on the right boundary.
+class _GsWavePainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()
-      ..color = const Color(0xFF00BCFF).withOpacity(0.15)
+      ..color = const Color(0xFF00BCFF).withOpacity(0.30)
       ..style = PaintingStyle.fill;
+
+    final w = size.width;
+    final h = size.height;
 
     final path = Path();
     path.moveTo(0, 0);
-    path.lineTo(size.width * 0.4, 0);
-    path.quadraticBezierTo(
-      size.width * 0.35,
-      size.height * 0.3,
-      size.width * 0.5,
-      size.height * 0.5,
+    // Top edge: 304/360 ≈ 84% of frame width
+    path.lineTo(w * 0.844, 0);
+
+    // ── Right boundary traced from Figma node 2358-2828 ────────────────────
+    // First dip: top (84%) → indent (41%) at y≈22%
+    path.cubicTo(
+      w * 0.844, h * 0.06,
+      w * 0.65,  h * 0.14,
+      w * 0.41,  h * 0.22,
     );
-    path.quadraticBezierTo(
-      size.width * 0.6,
-      size.height * 0.7,
-      size.width * 0.3,
-      size.height * 0.85,
+    // Back right: indent → wide (56%) at y≈36%
+    path.cubicTo(
+      w * 0.30,  h * 0.27,
+      w * 0.56,  h * 0.29,
+      w * 0.56,  h * 0.36,
     );
-    path.quadraticBezierTo(
-      size.width * 0.1,
-      size.height * 0.95,
-      0,
-      size.height,
+    // Second dip: wide → indent (28%) at y≈54%
+    path.cubicTo(
+      w * 0.56,  h * 0.43,
+      w * 0.29,  h * 0.49,
+      w * 0.28,  h * 0.54,
     );
+    // Back right: indent → (47%) at y≈73%
+    path.cubicTo(
+      w * 0.27,  h * 0.62,
+      w * 0.48,  h * 0.67,
+      w * 0.47,  h * 0.73,
+    );
+    // Extend to bottom (vector h=820 vs frame h=800, so slightly past bottom)
+    path.lineTo(w * 0.47, h * 1.03);
+    path.lineTo(0, h * 1.03);
     path.close();
 
     canvas.drawPath(path, paint);
@@ -333,36 +337,32 @@ class TopLeftWavePainter extends CustomPainter {
   bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
 
-// Custom painter for bottom left wave
-class BottomLeftWavePainter extends CustomPainter {
+// Matches Figma Vector (node 2358-2829): x=-65, y=272, w=475, h=658
+// sky/400 large diagonal blob filling lower-left area of the screen.
+class _GsBlobPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()
-      ..color = const Color(0xFF00BCFF).withOpacity(0.12)
+      ..color = const Color(0xFF00BCFF).withOpacity(0.25)
       ..style = PaintingStyle.fill;
 
+    final w = size.width;
+    final h = size.height;
+
+    // Blob bounding box in frame coords: left=-65/360=-0.181, top=272/800=0.340
+    //   right=(−65+475)/360=1.139, bottom=(272+658)/800=1.163
+    // Top boundary: single convex arc sweeping from near right-edge (y≈38%)
+    // down to off-screen left (y≈51%).
     final path = Path();
-    path.moveTo(0, size.height * 0.2);
-    path.quadraticBezierTo(
-      size.width * 0.2,
-      size.height * 0.1,
-      size.width * 0.4,
-      size.height * 0.25,
+    path.moveTo(w * 1.01, h * 0.38);
+    path.cubicTo(
+      w * 0.88, h * 0.26,
+      w * 0.25, h * 0.30,
+      w * -0.18, h * 0.51,
     );
-    path.quadraticBezierTo(
-      size.width * 0.6,
-      size.height * 0.4,
-      size.width * 0.8,
-      size.height * 0.35,
-    );
-    path.quadraticBezierTo(
-      size.width * 0.95,
-      size.height * 0.32,
-      size.width,
-      size.height * 0.5,
-    );
-    path.lineTo(size.width, size.height);
-    path.lineTo(0, size.height);
+    // Fill the entire bottom portion (both sides extend off-screen)
+    path.lineTo(w * -0.18, h * 1.17);
+    path.lineTo(w * 1.14,  h * 1.17);
     path.close();
 
     canvas.drawPath(path, paint);

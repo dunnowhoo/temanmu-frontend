@@ -5,8 +5,10 @@ class RelationshipModel extends Relationship {
     required super.id,
     required super.clientId,
     super.clientName,
+    super.clientProfilePicture,
     required super.caregiverId,
     super.caregiverName,
+    super.caregiverProfilePicture,
     required super.initiatorId,
     required super.accepted,
     required super.createdAt,
@@ -18,8 +20,10 @@ class RelationshipModel extends Relationship {
       id: json['id'] as String? ?? '',
       clientId: json['clientId'] as String? ?? '',
       clientName: json['clientName'] as String?,
+      clientProfilePicture: json['clientProfilePicture'] as String?,
       caregiverId: json['caregiverId'] as String? ?? '',
       caregiverName: json['caregiverName'] as String?,
+      caregiverProfilePicture: json['caregiverProfilePicture'] as String?,
       initiatorId: json['initiatorId'] as String? ?? '',
       accepted: json['accepted'] as bool? ?? false,
       createdAt: DateTime.tryParse(json['createdAt'] as String? ?? '') ??
@@ -34,8 +38,10 @@ class RelationshipModel extends Relationship {
       'id': id,
       'clientId': clientId,
       'clientName': clientName,
+      'clientProfilePicture': clientProfilePicture,
       'caregiverId': caregiverId,
       'caregiverName': caregiverName,
+      'caregiverProfilePicture': caregiverProfilePicture,
       'initiatorId': initiatorId,
       'accepted': accepted,
       'createdAt': createdAt.toIso8601String(),
@@ -49,6 +55,7 @@ class PotentialRelationshipModel extends PotentialRelationship {
     required super.userId,
     required super.name,
     required super.username,
+    super.profilePicture,
     required super.roles,
     required super.relationshipStatus,
   });
@@ -77,6 +84,7 @@ class PotentialRelationshipModel extends PotentialRelationship {
       userId: json['userId'] as String? ?? '',
       name: json['name'] as String? ?? '',
       username: json['username'] as String? ?? '',
+      profilePicture: json['profilePicture'] as String?,
       roles: (json['roles'] as List<dynamic>?)
               ?.map((item) => Role(
                     id: item['id'] as String? ?? '',
